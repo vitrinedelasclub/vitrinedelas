@@ -22,9 +22,7 @@
       --sombra: 0 10px 30px rgba(42, 29, 31, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -113,9 +111,7 @@
       outline: none;
     }
 
-    .busca:focus {
-      border-color: var(--vinho);
-    }
+    .busca:focus { border-color: var(--vinho); }
 
     .filtros {
       display: flex;
@@ -276,9 +272,7 @@
       transition: background 0.2s ease;
     }
 
-    .btn-primario:hover {
-      background: var(--vinho-escuro);
-    }
+    .btn-primario:hover { background: var(--vinho-escuro); }
 
     .btn-secundario {
       display: inline-flex;
@@ -331,13 +325,8 @@
       flex: 1;
     }
 
-    .card-precos {
-      margin-bottom: 12px;
-    }
-
-    .card-precos .preco-atual {
-      font-size: 26px;
-    }
+    .card-precos { margin-bottom: 12px; }
+    .card-precos .preco-atual { font-size: 26px; }
 
     .aviso-rodape {
       margin-top: 38px;
@@ -423,13 +412,12 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Edite esta lista para atualizar as ofertas públicas no GitHub Pages
     const OFERTAS = [
       {
         id: "lizze-extreme-480",
         destaque: true,
-        categoria: "Beleza",
-        selo: "Achadinho do Dia • Beleza",
+        categoria: "Cabelos",
+        selo: "Achadinho do Dia • Cabelos",
         nome: "Chapinha Lizze Extreme 480",
         descricao: "Prancha profissional de alta performance para finalização rápida e brilho.",
         precoOriginal: "R$ 670,09",
@@ -437,6 +425,58 @@
         desconto: "46% OFF",
         url: "https://meli.la/2F61CMf",
         imagem: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "cerave-gel-limpeza-454g",
+        destaque: false,
+        categoria: "Beleza",
+        selo: "Skincare • Beleza",
+        nome: "Gel de Limpeza Facial CeraVe 454g",
+        descricao: "Para pele normal a oleosa, com ceramidas e niacinamida sem perfume.",
+        precoOriginal: "R$ 126,90",
+        precoPromocional: "R$ 81,46",
+        desconto: "35% OFF",
+        url: "https://meli.la/2ypPfTR",
+        imagem: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "anthelios-fps80-40g",
+        destaque: false,
+        categoria: "Beleza",
+        selo: "Proteção Solar • Beleza",
+        nome: "Protetor Solar Facial Anthelios FPS 80 40g",
+        descricao: "Antioleosidade La Roche-Posay com toque seco e alta proteção.",
+        precoOriginal: "R$ 120,90",
+        precoPromocional: "R$ 85,60",
+        desconto: "29% OFF",
+        url: "https://meli.la/2pth1Yr",
+        imagem: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "effaclar-concentrado-300g",
+        destaque: false,
+        categoria: "Beleza",
+        selo: "Limpeza Profunda • Beleza",
+        nome: "Gel de Limpeza Facial Effaclar Concentrado 300g",
+        descricao: "La Roche-Posay para pele oleosa e acneica, reduzindo oleosidade.",
+        precoOriginal: "R$ 133,90",
+        precoPromocional: "R$ 91,53",
+        desconto: "31% OFF",
+        url: "https://meli.la/1VNQfe3",
+        imagem: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "sallve-fps50-40g",
+        destaque: false,
+        categoria: "Beleza",
+        selo: "Toque Seco • Beleza",
+        nome: "Protetor Solar Facial Toque Seco FPS 50 Sallve 40g",
+        descricao: "Proteção UVA/UVB com carnosina e niacinamida.",
+        precoOriginal: "R$ 64,90",
+        precoPromocional: "R$ 49,12",
+        desconto: "24% OFF",
+        url: "https://meli.la/1K37AJP",
+        imagem: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=80"
       }
     ];
 
