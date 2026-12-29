@@ -4,782 +4,562 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vitrine Delas — Descobertas que encantam.</title>
-
-  <!-- Tipografia editorial (serifada para títulos + sem serifa para apoio) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            vinho: '#4A121C',
-            vinhoDark: '#350B13',
-            offwhite: '#F6F2EC',
-            areia: '#DFD3C3',
-            taupe: '#8D7B72',
-            carvao: '#231A1B',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* Ajustes editoriais sutis além do Tailwind */
+    :root {
+      --vinho: #4a121d;
+      --vinho-escuro: #320a12;
+      --off-white: #f7f3ee;
+      --areia: #e8dfd4;
+      --taupe: #8d7b74;
+      --texto: #2a1d1f;
+      --borda: rgba(74, 18, 29, 0.14);
+      --sombra: 0 10px 30px rgba(42, 29, 31, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background-color: #F6F2EC;
-      color: #231A1B;
+      margin: 0;
+      background: var(--off-white);
+      color: var(--texto);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .hairline {
-      border-color: rgba(141, 123, 114, 0.28);
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
     }
 
-    .card-shadow {
-      box-shadow: 0 12px 32px -20px rgba(74, 18, 28, 0.22);
+    header {
+      text-align: center;
+      padding: 24px 16px 28px;
+      border-bottom: 1px solid var(--borda);
     }
 
-    /* Esconde scrollbar horizontal nas abas mobile mantendo o deslize */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .marca-topo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--vinho);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(38px, 7vw, 56px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: var(--vinho);
+      text-transform: uppercase;
+    }
+
+    .divisor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px auto 10px;
+      max-width: 240px;
+      color: var(--vinho);
+      font-size: 14px;
+    }
+
+    .divisor::before,
+    .divisor::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(74, 18, 29, 0.28);
+    }
+
+    .slogan {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--taupe);
+    }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 18px;
+    }
+
+    .busca {
+      flex: 1 1 240px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borda);
+      background: #fffdfb;
+      color: var(--texto);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .busca:focus {
+      border-color: var(--vinho);
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--borda);
+      background: var(--areia);
+      color: var(--vinho);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.ativo,
+    .chip:hover {
+      background: var(--vinho);
+      color: var(--off-white);
+      border-color: var(--vinho);
+    }
+
+    .secao-titulo {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+      gap: 12px;
+    }
+
+    .secao-titulo h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--vinho);
+    }
+
+    .secao-titulo span {
+      font-size: 12px;
+      color: var(--taupe);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .destaque {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      background: #fffdfb;
+      border: 1px solid var(--borda);
+      padding: 22px;
+      box-shadow: var(--sombra);
+    }
+
+    .foto-box {
+      position: relative;
+      background: var(--areia);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .foto-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-off {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--vinho);
+      color: var(--off-white);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+    }
+
+    .meta-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 8px;
+    }
+
+    .titulo-produto {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      line-height: 1.1;
+      color: var(--texto);
+    }
+
+    .descricao {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #5c4e50;
+    }
+
+    .precos {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      background: var(--off-white);
+      border-left: 3px solid var(--vinho);
+    }
+
+    .preco-antigo {
+      font-size: 13px;
+      color: var(--taupe);
+      text-decoration: line-through;
+    }
+
+    .preco-atual {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--vinho);
+      line-height: 1.05;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--vinho);
+      color: var(--off-white);
+      text-decoration: none;
+      padding: 13px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--vinho);
+      transition: background 0.2s ease;
+    }
+
+    .btn-primario:hover {
+      background: var(--vinho-escuro);
+    }
+
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--vinho);
+      padding: 13px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--borda);
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fffdfb;
+      border: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sombra);
+    }
+
+    .card-corpo {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card h3 {
+      margin: 4px 0 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #5c4e50;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-precos {
+      margin-bottom: 12px;
+    }
+
+    .card-precos .preco-atual {
+      font-size: 26px;
+    }
+
+    .aviso-rodape {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--borda);
+      text-align: center;
+      font-size: 12px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--vinho);
+      color: var(--off-white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.visivel {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .destaque {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-vinho selection:text-offwhite">
+<body>
+  <div class="container">
+    <header>
+      <div class="marca-topo">Curadoria &amp; Ofertas</div>
+      <h1>Vitrine Delas</h1>
+      <div class="divisor"><span>&#9825;</span></div>
+      <p class="slogan">Descobertas que encantam.</p>
+    </header>
 
-  <!-- Cabeçalho Editorial -->
-  <header class="w-full border-b hairline bg-offwhite/95 backdrop-blur-sm sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
-      <div class="min-w-0">
-        <a href="#topo" class="block leading-none tracking-[0.22em] font-serif text-lg sm:text-xl font-semibold text-vinho uppercase truncate">
-          Vitrine Delas
-        </a>
-        <p class="text-[11px] tracking-[0.14em] uppercase text-taupe mt-1 truncate">
-          Descobertas que encantam.
-        </p>
-      </div>
-
-      <button
-        id="btnOpenManager"
-        type="button"
-        class="shrink-0 inline-flex items-center gap-2 rounded-full bg-vinho text-offwhite px-4 py-2.5 text-xs font-medium tracking-wide hover:bg-vinhoDark transition cursor-pointer"
-        aria-label="Abrir painel Atualizar em 1 minuto"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 5v14M5 12h14" stroke-linecap="round" />
-        </svg>
-        <span>Atualizar em 1 min</span>
-      </button>
+    <div class="controles">
+      <input
+        id="busca"
+        class="busca"
+        type="search"
+        placeholder="Buscar achadinho ou categoria..."
+        aria-label="Buscar achadinho ou categoria"
+      />
+      <div id="filtros" class="filtros" role="tablist" aria-label="Categorias"></div>
     </div>
-  </header>
 
-  <!-- Conteúdo Principal -->
-  <main id="topo" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-14">
-
-    <!-- Assinatura da Marca & Divisor -->
-    <section class="text-center mb-8">
-      <p class="text-[11px] tracking-[0.28em] uppercase text-taupe mb-2">Curadoria &amp; Achadinhos</p>
-      <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-[0.12em] text-vinho uppercase">
-        Vitrine Delas
-      </h1>
-
-      <div class="flex items-center justify-center gap-3 my-3">
-        <span class="h-px w-12 bg-taupe/50"></span>
-        <svg class="w-4 h-4 text-vinho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M12 20.5s-7-4.5-9.2-9C1.1 7.9 3.4 4.5 7 4.5c2 0 3.7 1 5 2.5 1.3-1.5 3-2.5 5-2.5 3.6 0 5.9 3.4 4.2 7-2.2 4.5-9.2 9-9.2 9z" stroke-linejoin="round"/>
-        </svg>
-        <span class="h-px w-12 bg-taupe/50"></span>
+    <section id="secao-destaque">
+      <div class="secao-titulo">
+        <h2>Destaque do Feed</h2>
+        <span>Seleção principal</span>
       </div>
-
-      <p class="font-serif italic text-xl text-taupe">Descobertas que encantam.</p>
-
-      <!-- Aviso discreto de transparência e validade -->
-      <div class="mt-5 rounded-xl bg-areia/45 border hairline px-4 py-3 text-xs text-taupe leading-relaxed text-left sm:text-center">
-        Preços, cupons e estoques estão sujeitos a alteração sem aviso prévio. Esta página contém links de afiliados — ao comprar por eles, a curadoria pode receber comissão sem custo adicional para você.
-      </div>
+      <div id="destaque"></div>
     </section>
 
-    <!-- Busca & Filtros por Categoria -->
-    <section class="mb-8 space-y-3">
-      <div class="relative">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Buscar achadinho (ex.: Lizze, secador, casa)..."
-          class="w-full rounded-xl bg-white/80 border hairline pl-10 pr-4 py-3 text-sm text-carvao placeholder:text-taupe/70 focus:outline-none focus:border-vinho transition"
-        />
-        <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Categorias">
-        <!-- Preenchido via JS -->
-      </div>
-    </section>
-
-    <!-- Destaque Principal (Fixado no Topo) -->
-    <section id="featuredSection" class="mb-9 hidden">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] tracking-[0.2em] uppercase text-vinho font-medium">Destaque do Feed</span>
-        <span class="text-[11px] text-taupe">Seleção atual</span>
-      </div>
-      <div id="featuredContainer"></div>
-    </section>
-
-    <!-- Lista de Produtos -->
     <section>
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-serif text-2xl text-vinho">Seleção da Vitrine</h2>
-        <span id="resultsCount" class="text-xs text-taupe"></span>
+      <div class="secao-titulo">
+        <h2>Mais Achadinhos</h2>
+        <span id="contador"></span>
       </div>
-
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
-
-      <div id="emptyState" class="hidden rounded-2xl border hairline bg-white/60 p-8 text-center mt-4">
-        <p class="font-serif text-2xl text-vinho mb-1">Nenhum achadinho encontrado</p>
-        <p class="text-sm text-taupe mb-4">Tente outro termo de busca ou limpe o filtro de categoria.</p>
-        <button id="btnResetFilters" type="button" class="rounded-full border border-vinho text-vinho px-5 py-2 text-xs uppercase tracking-wider hover:bg-vinho hover:text-offwhite transition cursor-pointer">
-          Ver todos
-        </button>
-      </div>
+      <div id="grade" class="grid"></div>
     </section>
-  </main>
 
-  <!-- Rodapé -->
-  <footer class="border-t hairline bg-areia/30 py-8 px-4 text-center">
-    <p class="font-serif tracking-[0.18em] uppercase text-vinho text-base">Vitrine Delas</p>
-    <p class="text-xs text-taupe mt-1">Descobertas que encantam. • Links de afiliados sujeitos a disponibilidade.</p>
-  </footer>
-
-  <!-- Toast de Feedback -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="rounded-full bg-vinho text-offwhite px-5 py-2.5 text-xs tracking-wide shadow-lg">
-      <span id="toastMessage">Link copiado!</span>
-    </div>
+    <footer class="aviso-rodape">
+      Preços, descontos e disponibilidade sujeitos a alteração sem aviso prévio.<br />
+      Links de afiliados selecionados com curadoria pela <strong>Vitrine Delas</strong>.
+    </footer>
   </div>
 
-  <!-- Modal: Atualizar em 1 minuto -->
-  <div id="managerModal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-carvao/55 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="managerTitle">
-    <div class="w-full sm:max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-offwhite border hairline shadow-2xl overflow-hidden">
-
-      <!-- Cabeçalho do Modal -->
-      <div class="px-5 py-4 border-b hairline flex items-center justify-between bg-white/60">
-        <div>
-          <p class="text-[10px] tracking-[0.22em] uppercase text-taupe">Gestão Rápida</p>
-          <h3 id="managerTitle" class="font-serif text-2xl text-vinho leading-tight">Atualizar em 1 minuto</h3>
-        </div>
-        <button id="btnCloseManager" type="button" class="rounded-full p-2 text-taupe hover:text-vinho hover:bg-areia/50 transition cursor-pointer" aria-label="Fechar">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Corpo do Modal -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-6">
-
-        <!-- Formulário Adicionar / Editar -->
-        <form id="productForm" class="rounded-2xl bg-white/80 border hairline p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 id="formHeading" class="font-serif text-xl text-vinho">Novo achadinho</h4>
-            <button id="btnCancelEdit" type="button" class="hidden text-xs text-taupe underline hover:text-vinho cursor-pointer">
-              Cancelar edição
-            </button>
-          </div>
-
-          <input type="hidden" id="editId" />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodTitle">Nome do produto *</label>
-              <input id="prodTitle" type="text" required placeholder="Ex.: Chapinha Lizze Extreme 480" class="w-full rounded-xl border hairline bg-offwhite/60 px-3.5 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodCategory">Categoria *</label>
-              <select id="prodCategory" class="w-full rounded-xl border hairline bg-offwhite/60 px-3.5 py-2.5 text-sm focus:outline-none focus:border-vinho">
-                <option value="Beleza">Beleza</option>
-                <option value="Cabelos">Cabelos</option>
-                <option value="Casa">Casa</option>
-                <option value="Achadinhos">Achadinhos</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodOldPrice">De (R$)</label>
-              <input id="prodOldPrice" type="text" placeholder="670,09" class="w-full rounded-xl border hairline bg-offwhite/60 px-3 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodNewPrice">Por (R$) *</label>
-              <input id="prodNewPrice" type="text" required placeholder="356,79" class="w-full rounded-xl border hairline bg-offwhite/60 px-3 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodDiscount">Tag desconto</label>
-              <input id="prodDiscount" type="text" placeholder="46% OFF" class="w-full rounded-xl border hairline bg-offwhite/60 px-3 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodUrl">Link da oferta (afiliado) *</label>
-              <input id="prodUrl" type="url" required placeholder="https://meli.la/..." class="w-full rounded-xl border hairline bg-offwhite/60 px-3.5 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-            <div>
-              <label class="block text-xs text-taupe mb-1" for="prodImage">URL da imagem (opcional)</label>
-              <input id="prodImage" type="url" placeholder="https://..." class="w-full rounded-xl border hairline bg-offwhite/60 px-3.5 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-taupe mb-1" for="prodNote">Descrição curta</label>
-            <input id="prodNote" type="text" placeholder="Ex.: Prancha profissional • Seleção do dia" class="w-full rounded-xl border hairline bg-offwhite/60 px-3.5 py-2.5 text-sm focus:outline-none focus:border-vinho" />
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label class="inline-flex items-center gap-2 text-xs text-carvao cursor-pointer select-none">
-              <input id="prodFeatured" type="checkbox" class="rounded accent-vinho w-4 h-4" />
-              <span>Fixar como Destaque do Feed</span>
-            </label>
-
-            <button type="submit" class="rounded-full bg-vinho text-offwhite px-6 py-2.5 text-xs uppercase tracking-wider font-medium hover:bg-vinhoDark transition cursor-pointer">
-              Salvar na vitrine
-            </button>
-          </div>
-        </form>
-
-        <!-- Lista para Reordenar / Fixar / Remover -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="font-serif text-xl text-vinho">Itens cadastrados</h4>
-            <span class="text-[11px] text-taupe">Salvo automaticamente no navegador</span>
-          </div>
-          <div id="managerList" class="space-y-2"></div>
-        </div>
-
-        <!-- Exportar / Importar JSON -->
-        <div class="rounded-2xl border hairline bg-areia/35 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-medium text-vinho">Backup e portabilidade (JSON)</p>
-              <p class="text-[11px] text-taupe">Exporte para guardar ou importe uma lista pronta.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="btnExportJson" type="button" class="rounded-lg border border-vinho text-vinho px-3 py-1.5 text-xs hover:bg-vinho hover:text-offwhite transition cursor-pointer">
-                Exportar
-              </button>
-              <label class="rounded-lg border hairline bg-white/80 text-carvao px-3 py-1.5 text-xs hover:border-vinho transition cursor-pointer">
-                Importar
-                <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
-              </label>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-2 border-t hairline">
-            <span class="text-[11px] text-taupe">Restaurar curadoria inicial</span>
-            <button id="btnRestoreDefaults" type="button" class="text-xs text-vinho underline hover:text-vinhoDark cursor-pointer">
-              Restaurar padrão
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      const STORAGE_KEY = 'vitrine_delas_produtos_v1';
-      const CATEGORIES = ['Todos', 'Beleza', 'Cabelos', 'Casa', 'Achadinhos'];
-
-      const DEFAULT_PRODUCTS = [
-        {
-          id: 'lizze-extreme-480',
-          title: 'Chapinha Lizze Extreme 480',
-          category: 'Cabelos',
-          oldPrice: '670,09',
-          newPrice: '356,79',
-          discount: '46% OFF',
-          url: 'https://meli.la/2F61CMf',
-          image: 'https://placehold.co/800x600/EFE9E0/4A121C?text=Lizze+Extreme+480',
-          note: 'Seleção de estreia • Alisamento rápido e brilho editorial',
-          featured: true,
-        },
-        {
-          id: 'difusor-ceramic-casa',
-          title: 'Difusor Aromático em Cerâmica',
-          category: 'Casa',
-          oldPrice: '189,90',
-          newPrice: '119,90',
-          discount: '36% OFF',
-          url: 'https://example.com/difusor',
-          image: 'https://placehold.co/800x600/EFE9E0/4A121C?text=Difusor+Ceramica',
-          note: 'Acabamento fosco • Perfuma ambientes com discrição',
-          featured: false,
-        },
-        {
-          id: 'kit-pinceis-velvet',
-          title: 'Kit de Pincéis Velvet Touch',
-          category: 'Beleza',
-          oldPrice: '129,00',
-          newPrice: '74,90',
-          discount: '41% OFF',
-          url: 'https://example.com/pinceis',
-          image: 'https://placehold.co/800x600/EFE9E0/4A121C?text=Pinceis+Velvet',
-          note: 'Cerdas macias • Estojo compacto para nécessaire',
-          featured: false,
-        },
-        {
-          id: 'espelho-mesa-led',
-          title: 'Espelho de Mesa com Aro Suave',
-          category: 'Achadinhos',
-          oldPrice: '159,00',
-          newPrice: '98,50',
-          discount: '38% OFF',
-          url: 'https://example.com/espelho',
-          image: 'https://placehold.co/800x600/EFE9E0/4A121C?text=Espelho+Editorial',
-          note: 'Base estável • Ideal para rotina diária de autocuidado',
-          featured: false,
-        },
-      ];
-
-      let state = {
-        products: loadProducts(),
-        activeCategory: 'Todos',
-        searchQuery: '',
-      };
-
-      // Elementos DOM
-      const categoryTabs = document.getElementById('categoryTabs');
-      const searchInput = document.getElementById('searchInput');
-      const featuredSection = document.getElementById('featuredSection');
-      const featuredContainer = document.getElementById('featuredContainer');
-      const productsGrid = document.getElementById('productsGrid');
-      const resultsCount = document.getElementById('resultsCount');
-      const emptyState = document.getElementById('emptyState');
-      const btnResetFilters = document.getElementById('btnResetFilters');
-
-      // Modal DOM
-      const managerModal = document.getElementById('managerModal');
-      const btnOpenManager = document.getElementById('btnOpenManager');
-      const btnCloseManager = document.getElementById('btnCloseManager');
-      const productForm = document.getElementById('productForm');
-      const formHeading = document.getElementById('formHeading');
-      const btnCancelEdit = document.getElementById('btnCancelEdit');
-      const editIdInput = document.getElementById('editId');
-      const managerList = document.getElementById('managerList');
-      const btnExportJson = document.getElementById('btnExportJson');
-      const importJsonInput = document.getElementById('importJsonInput');
-      const btnRestoreDefaults = document.getElementById('btnRestoreDefaults');
-
-      function loadProducts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [...DEFAULT_PRODUCTS];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
-        } catch (err) {
-          return [...DEFAULT_PRODUCTS];
-        }
+    // Edite esta lista para atualizar as ofertas públicas no GitHub Pages
+    const OFERTAS = [
+      {
+        id: "lizze-extreme-480",
+        destaque: true,
+        categoria: "Beleza",
+        selo: "Achadinho do Dia • Beleza",
+        nome: "Chapinha Lizze Extreme 480",
+        descricao: "Prancha profissional de alta performance para finalização rápida e brilho.",
+        precoOriginal: "R$ 670,09",
+        precoPromocional: "R$ 356,79",
+        desconto: "46% OFF",
+        url: "https://meli.la/2F61CMf",
+        imagem: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
       }
+    ];
 
-      function saveProducts() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
-        } catch (err) {
-          showToast('Não foi possível salvar no navegador.');
-        }
+    const CATEGORIAS = ["Todas", "Beleza", "Cabelos", "Casa", "Achadinhos"];
+    let categoriaAtiva = "Todas";
+    let termoBusca = "";
+
+    const filtrosEl = document.getElementById("filtros");
+    const buscaEl = document.getElementById("busca");
+    const destaqueEl = document.getElementById("destaque");
+    const gradeEl = document.getElementById("grade");
+    const contadorEl = document.getElementById("contador");
+    const toastEl = document.getElementById("toast");
+
+    function mostrarToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("visivel");
+      clearTimeout(mostrarToast._t);
+      mostrarToast._t = setTimeout(() => toastEl.classList.remove("visivel"), 2200);
+    }
+
+    function copiarLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => mostrarToast("Link copiado."));
+      } else {
+        mostrarToast(url);
       }
+    }
 
-      function escapeHtml(str = '') {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function showToast(message) {
-        const toast = document.getElementById('toast');
-        const toastMessage = document.getElementById('toastMessage');
-        toastMessage.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-2');
-        }, 2200);
-      }
-
-      function copyToClipboard(text) {
-        if (!text) return;
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'absolute';
-        temp.style.left = '-9999px';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand('copy');
-          showToast('Link copiado para a área de transferência.');
-        } catch (e) {
-          showToast('Não foi possível copiar o link.');
-        }
-        document.body.removeChild(temp);
-      }
-
-      function renderCategoryTabs() {
-        categoryTabs.innerHTML = CATEGORIES.map((cat) => {
-          const isActive = state.activeCategory === cat;
-          return `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${isActive}"
-              data-category="${escapeHtml(cat)}"
-              class="shrink-0 rounded-full px-4 py-2 text-xs tracking-wide transition cursor-pointer ${
-                isActive
-                  ? 'bg-vinho text-offwhite font-medium'
-                  : 'bg-white/75 text-taupe border hairline hover:text-vinho hover:border-vinho/40'
-              }"
-            >
-              ${escapeHtml(cat)}
-            </button>
-          `;
-        }).join('');
-
-        categoryTabs.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.activeCategory = btn.dataset.category;
-            renderAll();
-          });
+    function renderFiltros() {
+      filtrosEl.innerHTML = "";
+      CATEGORIAS.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat === categoriaAtiva ? " ativo" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          categoriaAtiva = cat;
+          renderFiltros();
+          renderOfertas();
         });
+        filtrosEl.appendChild(btn);
+      });
+    }
+
+    function renderOfertas() {
+      const q = termoBusca.trim().toLowerCase();
+      const filtradas = OFERTAS.filter((item) => {
+        const bateCat = categoriaAtiva === "Todas" || item.categoria === categoriaAtiva;
+        const bateBusca =
+          !q ||
+          item.nome.toLowerCase().includes(q) ||
+          item.descricao.toLowerCase().includes(q) ||
+          item.categoria.toLowerCase().includes(q);
+        return bateCat && bateBusca;
+      });
+
+      const principal = filtradas.find((i) => i.destaque) || filtradas[0];
+      const restantes = filtradas.filter((i) => i !== principal);
+
+      if (!principal) {
+        destaqueEl.innerHTML = '<div class="card-corpo"><p>Nenhuma oferta encontrada para esse filtro.</p></div>';
+        gradeEl.innerHTML = "";
+        contadorEl.textContent = "0 itens";
+        return;
       }
 
-      function createCardHtml(item, isFeatured = false) {
-        const safeUrl = escapeHtml(item.url || '#');
-        const safeImg = escapeHtml(item.image || 'https://placehold.co/800x600/EFE9E0/4A121C?text=Vitrine+Delas');
-        const fallbackImg = 'https://placehold.co/800x600/EFE9E0/4A121C?text=Vitrine+Delas';
+      destaqueEl.innerHTML = `
+        <div class="foto-box">
+          <img src="${principal.imagem}" alt="${principal.nome}" loading="lazy" />
+          ${principal.desconto ? `<span class="badge-off">${principal.desconto}</span>` : ""}
+        </div>
+        <div class="card-corpo">
+          <div class="meta-tag">${principal.selo || principal.categoria}</div>
+          <h3 class="titulo-produto">${principal.nome}</h3>
+          <p class="descricao">${principal.descricao}</p>
+          <div class="precos">
+            ${principal.precoOriginal ? `<span class="preco-antigo">De ${principal.precoOriginal}</span>` : ""}
+            <span class="preco-atual">Por ${principal.precoPromocional}</span>
+          </div>
+          <div class="acoes">
+            <a class="btn-primario" href="${principal.url}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+            <button type="button" class="btn-secundario" onclick="copiarLink('${principal.url}')">Copiar link</button>
+          </div>
+        </div>
+      `;
 
-        return `
-          <article class="rounded-2xl bg-white/85 border hairline card-shadow overflow-hidden flex flex-col ${isFeatured ? 'sm:flex-row' : ''}">
-            <div class="relative bg-areia/35 ${isFeatured ? 'sm:w-5/12 aspect-[4/3] sm:aspect-auto' : 'aspect-[4/3]'} overflow-hidden">
-              <img
-                src="${safeImg}"
-                alt="${escapeHtml(item.title)}"
-                onerror="this.onerror=null;this.src='${fallbackImg}';"
-                class="w-full h-full object-cover"
-              />
-              ${item.discount ? `
-                <span class="absolute top-3 right-3 rounded-full bg-vinho text-offwhite text-[11px] font-medium tracking-wider px-3 py-1">
-                  ${escapeHtml(item.discount)}
-                </span>
-              ` : ''}
+      gradeEl.innerHTML = restantes
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="foto-box">
+              <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
+              ${item.desconto ? `<span class="badge-off">${item.desconto}</span>` : ""}
             </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[10px] tracking-[0.2em] uppercase text-taupe mb-1.5">
-                  <span>${escapeHtml(item.category || 'Achadinhos')}</span>
-                  ${item.featured ? '<span class="text-vinho font-medium">Destaque</span>' : ''}
-                </div>
-                <h3 class="font-serif ${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} text-vinho leading-snug">
-                  ${escapeHtml(item.title)}
-                </h3>
-                ${item.note ? `<p class="text-xs text-taupe mt-1.5 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+            <div class="card-corpo">
+              <div class="meta-tag">${item.selo || item.categoria}</div>
+              <h3>${item.nome}</h3>
+              <p>${item.descricao}</p>
+              <div class="card-precos">
+                ${item.precoOriginal ? `<div class="preco-antigo">De ${item.precoOriginal}</div>` : ""}
+                <div class="preco-atual">Por ${item.precoPromocional}</div>
               </div>
-
-              <div>
-                <div class="flex items-baseline gap-2.5 mb-3.5">
-                  ${item.oldPrice ? `<span class="text-xs text-taupe line-through">De R$ ${escapeHtml(item.oldPrice)}</span>` : ''}
-                  <span class="font-serif text-2xl sm:text-3xl font-semibold text-vinho">
-                    R$ ${escapeHtml(item.newPrice)}
-                  </span>
-                </div>
-
-                <div class="flex items-center gap-2">
-                  <a
-                    href="${safeUrl}"
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    class="flex-1 text-center rounded-xl bg-vinho text-offwhite py-2.5 px-4 text-xs uppercase tracking-wider font-medium hover:bg-vinhoDark transition"
-                  >
-                    Ver oferta
-                  </a>
-                  <button
-                    type="button"
-                    data-copy-url="${safeUrl}"
-                    class="rounded-xl border hairline bg-offwhite/80 text-vinho px-3.5 py-2.5 text-xs hover:border-vinho transition cursor-pointer"
-                    title="Copiar link"
-                    aria-label="Copiar link da oferta"
-                  >
-                    Copiar
-                  </button>
-                </div>
+              <div class="acoes">
+                <a class="btn-primario" href="${item.url}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+                <button type="button" class="btn-secundario" onclick="copiarLink('${item.url}')">Copiar link</button>
               </div>
             </div>
           </article>
-        `;
-      }
+        `
+        )
+        .join("");
 
-      function renderVitrine() {
-        const q = state.searchQuery.trim().toLowerCase();
-        const filtered = state.products.filter((item) => {
-          const matchesCat = state.activeCategory === 'Todos' || item.category === state.activeCategory;
-          const matchesQuery =
-            !q ||
-            (item.title && item.title.toLowerCase().includes(q)) ||
-            (item.note && item.note.toLowerCase().includes(q)) ||
-            (item.category && item.category.toLowerCase().includes(q));
-          return matchesCat && matchesQuery;
-        });
+      contadorEl.textContent = `${filtradas.length} ${filtradas.length === 1 ? "item" : "itens"}`;
+    }
 
-        // Destaque principal apenas quando em "Todos" e sem busca ativa
-        const showFeatured = state.activeCategory === 'Todos' && !q;
-        const featuredItem = showFeatured ? (filtered.find((p) => p.featured) || filtered[0]) : null;
+    buscaEl.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderOfertas();
+    });
 
-        if (featuredItem) {
-          featuredSection.classList.remove('hidden');
-          featuredContainer.innerHTML = createCardHtml(featuredItem, true);
-        } else {
-          featuredSection.classList.add('hidden');
-          featuredContainer.innerHTML = '';
-        }
-
-        const listItems = featuredItem ? filtered.filter((p) => p.id !== featuredItem.id) : filtered;
-
-        resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
-
-        if (filtered.length === 0) {
-          productsGrid.innerHTML = '';
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-          productsGrid.innerHTML = listItems.map((item) => createCardHtml(item, false)).join('');
-        }
-
-        document.querySelectorAll('[data-copy-url]').forEach((btn) => {
-          btn.addEventListener('click', () => copyToClipboard(btn.dataset.copyUrl));
-        });
-      }
-
-      function renderManagerList() {
-        if (!state.products.length) {
-          managerList.innerHTML = '<p class="text-xs text-taupe">Nenhum item cadastrado.</p>';
-          return;
-        }
-
-        managerList.innerHTML = state.products.map((item, index) => `
-          <div class="rounded-xl bg-white/80 border hairline p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <p class="text-sm font-medium text-carvao truncate">${escapeHtml(item.title)}</p>
-                ${item.featured ? '<span class="shrink-0 rounded-full bg-vinho/10 text-vinho text-[10px] px-2 py-0.5 font-medium">Destaque</span>' : ''}
-              </div>
-              <p class="text-xs text-taupe">R$ ${escapeHtml(item.newPrice)} • ${escapeHtml(item.category || 'Achadinhos')}</p>
-            </div>
-
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-move="${index}" data-dir="-1" ${index === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg border hairline text-xs disabled:opacity-30 hover:border-vinho cursor-pointer" title="Subir">↑</button>
-              <button type="button" data-move="${index}" data-dir="1" ${index === state.products.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg border hairline text-xs disabled:opacity-30 hover:border-vinho cursor-pointer" title="Descer">↓</button>
-              <button type="button" data-pin="${item.id}" class="px-2 py-1.5 rounded-lg border hairline text-[11px] text-vinho hover:border-vinho cursor-pointer" title="Fixar no topo">Fixar</button>
-              <button type="button" data-edit="${item.id}" class="px-2 py-1.5 rounded-lg border hairline text-[11px] text-carvao hover:border-vinho cursor-pointer">Editar</button>
-              <button type="button" data-delete="${item.id}" class="px-2 py-1.5 rounded-lg border hairline text-[11px] text-vinho hover:bg-vinho hover:text-offwhite cursor-pointer">Remover</button>
-            </div>
-          </div>
-        `).join('');
-
-        managerList.querySelectorAll('[data-move]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.move);
-            const dir = Number(btn.dataset.dir);
-            const target = idx + dir;
-            if (target < 0 || target >= state.products.length) return;
-            const copy = [...state.products];
-            const [moved] = copy.splice(idx, 1);
-            copy.splice(target, 0, moved);
-            state.products = copy;
-            saveProducts();
-            renderAll();
-          });
-        });
-
-        managerList.querySelectorAll('[data-pin]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.pin;
-            state.products = state.products.map((p) => ({ ...p, featured: p.id === id }));
-            const idx = state.products.findIndex((p) => p.id === id);
-            if (idx > 0) {
-              const [pinned] = state.products.splice(idx, 1);
-              state.products.unshift(pinned);
-            }
-            saveProducts();
-            renderAll();
-            showToast('Item fixado no topo.');
-          });
-        });
-
-        managerList.querySelectorAll('[data-edit]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const item = state.products.find((p) => p.id === btn.dataset.edit);
-            if (!item) return;
-            editIdInput.value = item.id;
-            document.getElementById('prodTitle').value = item.title || '';
-            document.getElementById('prodCategory').value = item.category || 'Achadinhos';
-            document.getElementById('prodOldPrice').value = item.oldPrice || '';
-            document.getElementById('prodNewPrice').value = item.newPrice || '';
-            document.getElementById('prodDiscount').value = item.discount || '';
-            document.getElementById('prodUrl').value = item.url || '';
-            document.getElementById('prodImage').value = item.image || '';
-            document.getElementById('prodNote').value = item.note || '';
-            document.getElementById('prodFeatured').checked = Boolean(item.featured);
-            formHeading.textContent = 'Editar achadinho';
-            btnCancelEdit.classList.remove('hidden');
-            productForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          });
-        });
-
-        managerList.querySelectorAll('[data-delete]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.products = state.products.filter((p) => p.id !== btn.dataset.delete);
-            saveProducts();
-            renderAll();
-            showToast('Item removido.');
-          });
-        });
-      }
-
-      function resetForm() {
-        editIdInput.value = '';
-        productForm.reset();
-        formHeading.textContent = 'Novo achadinho';
-        btnCancelEdit.classList.add('hidden');
-      }
-
-      function renderAll() {
-        renderCategoryTabs();
-        renderVitrine();
-        renderManagerList();
-      }
-
-      // Eventos
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        renderVitrine();
-      });
-
-      btnResetFilters.addEventListener('click', () => {
-        state.activeCategory = 'Todos';
-        state.searchQuery = '';
-        searchInput.value = '';
-        renderAll();
-      });
-
-      btnOpenManager.addEventListener('click', () => {
-        managerModal.classList.remove('hidden');
-        managerModal.classList.add('flex');
-      });
-
-      function closeManager() {
-        managerModal.classList.add('hidden');
-        managerModal.classList.remove('flex');
-        resetForm();
-      }
-
-      btnCloseManager.addEventListener('click', closeManager);
-      managerModal.addEventListener('click', (e) => {
-        if (e.target === managerModal) closeManager();
-      });
-      btnCancelEdit.addEventListener('click', resetForm);
-
-      productForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const isFeatured = document.getElementById('prodFeatured').checked;
-        const payload = {
-          id: editIdInput.value || ('item-' + Date.now()),
-          title: document.getElementById('prodTitle').value.trim(),
-          category: document.getElementById('prodCategory').value,
-          oldPrice: document.getElementById('prodOldPrice').value.trim(),
-          newPrice: document.getElementById('prodNewPrice').value.trim(),
-          discount: document.getElementById('prodDiscount').value.trim(),
-          url: document.getElementById('prodUrl').value.trim(),
-          image: document.getElementById('prodImage').value.trim(),
-          note: document.getElementById('prodNote').value.trim(),
-          featured: isFeatured,
-        };
-
-        if (isFeatured) {
-          state.products = state.products.map((p) => ({ ...p, featured: false }));
-        }
-
-        const existingIndex = state.products.findIndex((p) => p.id === payload.id);
-        if (existingIndex >= 0) {
-          state.products[existingIndex] = payload;
-          showToast('Achadinho atualizado.');
-        } else {
-          state.products.unshift(payload);
-          showToast('Novo achadinho adicionado.');
-        }
-
-        saveProducts();
-        resetForm();
-        renderAll();
-      });
-
-      btnExportJson.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'vitrine-delas-produtos.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('JSON exportado.');
-      });
-
-      importJsonInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || ''));
-            if (!Array.isArray(parsed)) throw new Error('Formato inválido');
-            state.products = parsed;
-            saveProducts();
-            renderAll();
-            showToast('Lista importada com sucesso.');
-          } catch (err) {
-            showToast('Arquivo JSON inválido.');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      btnRestoreDefaults.addEventListener('click', () => {
-        state.products = [...DEFAULT_PRODUCTS];
-        saveProducts();
-        resetForm();
-        renderAll();
-        showToast('Curadoria inicial restaurada.');
-      });
-
-      renderAll();
-    })();
+    renderFiltros();
+    renderOfertas();
   </script>
 </body>
 </html>
