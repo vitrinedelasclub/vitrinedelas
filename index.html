@@ -18,8 +18,7 @@
       --areia: #e8dfd4;
       --taupe: #8d7b74;
       --texto: #2a1d1f;
-      --borda: rgba(74, 18, 29, 0.14);
-      --sombra: 0 10px 30px rgba(42, 29, 31, 0.06);
+      --borda: rgba(74, 18, 29, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -33,20 +32,20 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 28px 18px 64px;
     }
 
     header {
       text-align: center;
-      padding: 24px 16px 28px;
+      padding: 22px 14px 26px;
       border-bottom: 1px solid var(--borda);
     }
 
     .marca-topo {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--vinho);
@@ -56,7 +55,7 @@
     h1 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(38px, 7vw, 56px);
+      font-size: clamp(36px, 7vw, 54px);
       font-weight: 600;
       letter-spacing: 0.08em;
       line-height: 1;
@@ -69,8 +68,8 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 12px auto 10px;
-      max-width: 240px;
+      margin: 12px auto 8px;
+      max-width: 220px;
       color: var(--vinho);
       font-size: 14px;
     }
@@ -97,12 +96,12 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin: 22px 0 18px;
+      margin: 22px 0 20px;
     }
 
     .busca {
-      flex: 1 1 240px;
-      padding: 11px 14px;
+      flex: 1 1 230px;
+      padding: 11px 15px;
       border-radius: 999px;
       border: 1px solid var(--borda);
       background: #fffdfb;
@@ -127,7 +126,6 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -139,198 +137,170 @@
       border-color: var(--vinho);
     }
 
-    .secao-titulo {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 26px 0 14px;
-      gap: 12px;
-    }
-
-    .secao-titulo h2 {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--vinho);
-    }
-
-    .secao-titulo span {
-      font-size: 12px;
-      color: var(--taupe);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .destaque {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 24px;
+    .destaque-box {
       background: #fffdfb;
-      border: 1px solid var(--borda);
-      padding: 22px;
-      box-shadow: var(--sombra);
+      border: 1px solid var(--vinho);
+      padding: 24px;
+      margin-bottom: 24px;
     }
 
-    .foto-box {
-      position: relative;
-      background: var(--areia);
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
+    .topo-ficha {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .foto-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge-off {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--vinho);
-      color: var(--off-white);
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      border-radius: 999px;
-    }
-
-    .meta-tag {
+    .categoria-pill {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--taupe);
-      margin-bottom: 8px;
     }
 
-    .titulo-produto {
+    .desconto-pill {
+      background: var(--vinho);
+      color: var(--off-white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .destaque-box h2 {
       margin: 0 0 8px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 32px;
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 600;
       line-height: 1.1;
       color: var(--texto);
     }
 
-    .descricao {
-      margin: 0 0 18px;
+    .resumo {
+      margin: 0 0 14px;
       font-size: 14px;
       line-height: 1.55;
-      color: #5c4e50;
+      color: #55484a;
     }
 
-    .precos {
+    .tags {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 20px;
-      padding: 14px 16px;
-      background: var(--off-white);
-      border-left: 3px solid var(--vinho);
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
     }
 
-    .preco-antigo {
+    .tag {
+      font-size: 11px;
+      color: var(--vinho);
+      background: var(--off-white);
+      border: 1px solid var(--borda);
+      padding: 4px 10px;
+    }
+
+    .linha-preco {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 14px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--borda);
+    }
+
+    .preco-de {
       font-size: 13px;
       color: var(--taupe);
       text-decoration: line-through;
     }
 
-    .preco-atual {
+    .preco-por {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 34px;
       font-weight: 700;
       color: var(--vinho);
-      line-height: 1.05;
+      line-height: 1;
+    }
+
+    .lista-ofertas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ficha {
+      background: #fffdfb;
+      border: 1px solid var(--borda);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .ficha h3 {
+      margin: 2px 0 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .ficha-lado {
+      text-align: right;
+      min-width: 170px;
+    }
+
+    .ficha-lado .preco-por {
+      display: block;
+      font-size: 30px;
+      margin: 4px 0 10px;
     }
 
     .acoes {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      justify-content: flex-end;
     }
 
-    .btn-primario {
+    .destaque-box .acoes { justify-content: flex-start; }
+
+    .btn-acao {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--vinho);
       color: var(--off-white);
       text-decoration: none;
-      padding: 13px 22px;
+      padding: 11px 18px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       border: 1px solid var(--vinho);
-      transition: background 0.2s ease;
-    }
-
-    .btn-primario:hover { background: var(--vinho-escuro); }
-
-    .btn-secundario {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      color: var(--vinho);
-      padding: 13px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      border: 1px solid var(--borda);
       cursor: pointer;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
+    .btn-acao:hover { background: var(--vinho-escuro); }
 
-    .card {
-      background: #fffdfb;
+    .btn-copiar {
+      background: transparent;
+      color: var(--vinho);
       border: 1px solid var(--borda);
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--sombra);
-    }
-
-    .card-corpo {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card h3 {
-      margin: 4px 0 6px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 24px;
+      padding: 11px 14px;
+      font-size: 12px;
       font-weight: 600;
-      line-height: 1.15;
+      cursor: pointer;
     }
 
-    .card p {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: #5c4e50;
-      line-height: 1.5;
-      flex: 1;
-    }
-
-    .card-precos { margin-bottom: 12px; }
-    .card-precos .preco-atual { font-size: 26px; }
-
-    .aviso-rodape {
-      margin-top: 38px;
-      padding-top: 18px;
+    .rodape {
+      margin-top: 36px;
+      padding-top: 16px;
       border-top: 1px solid var(--borda);
       text-align: center;
       font-size: 12px;
@@ -342,7 +312,7 @@
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(18px);
       background: var(--vinho);
       color: var(--off-white);
       padding: 10px 18px;
@@ -351,7 +321,6 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 50;
     }
 
     .toast.visivel {
@@ -359,11 +328,13 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 760px) {
-      .destaque {
+    @media (max-width: 700px) {
+      .ficha {
         grid-template-columns: 1fr;
-        padding: 16px;
+        padding: 18px;
       }
+      .ficha-lado { text-align: left; }
+      .acoes { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -377,35 +348,16 @@
     </header>
 
     <div class="controles">
-      <input
-        id="busca"
-        class="busca"
-        type="search"
-        placeholder="Buscar achadinho ou categoria..."
-        aria-label="Buscar achadinho ou categoria"
-      />
-      <div id="filtros" class="filtros" role="tablist" aria-label="Categorias"></div>
+      <input id="busca" class="busca" type="search" placeholder="Buscar produto, marca ou categoria..." />
+      <div id="filtros" class="filtros"></div>
     </div>
 
-    <section id="secao-destaque">
-      <div class="secao-titulo">
-        <h2>Destaque do Feed</h2>
-        <span>Seleção principal</span>
-      </div>
-      <div id="destaque"></div>
-    </section>
+    <section id="destaque"></section>
+    <section id="lista" class="lista-ofertas"></section>
 
-    <section>
-      <div class="secao-titulo">
-        <h2>Mais Achadinhos</h2>
-        <span id="contador"></span>
-      </div>
-      <div id="grade" class="grid"></div>
-    </section>
-
-    <footer class="aviso-rodape">
-      Preços, descontos e disponibilidade sujeitos a alteração sem aviso prévio.<br />
-      Links de afiliados selecionados com curadoria pela <strong>Vitrine Delas</strong>.
+    <footer class="rodape">
+      Preços e disponibilidade sujeitos a alteração sem aviso prévio.<br />
+      Seleção editorial da <strong>Vitrine Delas</strong>.
     </footer>
   </div>
 
@@ -414,192 +366,177 @@
   <script>
     const OFERTAS = [
       {
-        id: "lizze-extreme-480",
         destaque: true,
         categoria: "Cabelos",
-        selo: "Achadinho do Dia • Cabelos",
+        selo: "Destaque • Cabelos",
         nome: "Chapinha Lizze Extreme 480",
-        descricao: "Prancha profissional de alta performance para finalização rápida e brilho.",
-        precoOriginal: "R$ 670,09",
-        precoPromocional: "R$ 356,79",
-        desconto: "46% OFF",
-        url: "https://meli.la/2F61CMf",
-        imagem: "imagens/post-lizze-extreme-480.jpg"
+        resumo: "Prancha profissional de alta performance para alisamento rápido e acabamento brilhante.",
+        tags: ["480°F", "Uso profissional", "Finalização"],
+        de: "R$ 670,09",
+        por: "R$ 356,79",
+        off: "46% OFF",
+        url: "https://meli.la/2F61CMf"
       },
       {
-        id: "cerave-gel-limpeza-454g",
-        destaque: false,
         categoria: "Beleza",
-        selo: "Skincare • Beleza",
+        selo: "Skincare • Limpeza",
         nome: "Gel de Limpeza Facial CeraVe 454g",
-        descricao: "Para pele normal a oleosa, com ceramidas e niacinamida sem perfume.",
-        precoOriginal: "R$ 126,90",
-        precoPromocional: "R$ 81,46",
-        desconto: "35% OFF",
-        url: "https://meli.la/2ypPfTR",
-        imagem: "imagens/post-cerave-gel-limpeza.jpg"
+        resumo: "Remove oleosidade sem agredir a barreira cutânea; fórmula sem perfume.",
+        tags: ["Pele normal a oleosa", "Ceramidas", "Niacinamida"],
+        de: "R$ 126,90",
+        por: "R$ 81,46",
+        off: "35% OFF",
+        url: "https://meli.la/2ypPfTR"
       },
       {
-        id: "anthelios-fps80-40g",
-        destaque: false,
         categoria: "Beleza",
-        selo: "Proteção Solar • Beleza",
+        selo: "Proteção Solar • Rosto",
         nome: "Protetor Solar Facial Anthelios FPS 80 40g",
-        descricao: "Antioleosidade La Roche-Posay com toque seco e alta proteção.",
-        precoOriginal: "R$ 120,90",
-        precoPromocional: "R$ 85,60",
-        desconto: "29% OFF",
-        url: "https://meli.la/2pth1Yr",
-        imagem: "imagens/post-anthelios-fps80.jpg"
+        resumo: "La Roche-Posay com controle de oleosidade e toque seco no dia a dia.",
+        tags: ["FPS 80", "Toque seco", "Antioleosidade"],
+        de: "R$ 120,90",
+        por: "R$ 85,60",
+        off: "29% OFF",
+        url: "https://meli.la/2pth1Yr"
       },
       {
-        id: "effaclar-concentrado-300g",
-        destaque: false,
         categoria: "Beleza",
-        selo: "Limpeza Profunda • Beleza",
+        selo: "Skincare • Purificante",
         nome: "Gel de Limpeza Facial Effaclar Concentrado 300g",
-        descricao: "La Roche-Posay para pele oleosa e acneica, reduzindo oleosidade.",
-        precoOriginal: "R$ 133,90",
-        precoPromocional: "R$ 91,53",
-        desconto: "31% OFF",
-        url: "https://meli.la/1VNQfe3",
-        imagem: "imagens/post-effaclar-concentrado.jpg"
+        resumo: "Limpeza profunda voltada para peles oleosas e com tendência à acne.",
+        tags: ["300g", "Pele oleosa", "La Roche-Posay"],
+        de: "R$ 133,90",
+        por: "R$ 91,53",
+        off: "31% OFF",
+        url: "https://meli.la/1VNQfe3"
       },
       {
-        id: "sallve-fps50-40g",
-        destaque: false,
         categoria: "Beleza",
-        selo: "Toque Seco • Beleza",
+        selo: "Proteção Solar • Rosto",
         nome: "Protetor Solar Facial Toque Seco FPS 50 Sallve 40g",
-        descricao: "Proteção UVA/UVB com carnosina e niacinamida.",
-        precoOriginal: "R$ 64,90",
-        precoPromocional: "R$ 49,12",
-        desconto: "24% OFF",
-        url: "https://meli.la/1K37AJP",
-        imagem: "imagens/post-sallve-fps50.jpg"
+        resumo: "Proteção UVA/UVB com ativos antioxidantes e acabamento leve.",
+        tags: ["FPS 50", "Carnosina", "Niacinamida"],
+        de: "R$ 64,90",
+        por: "R$ 49,12",
+        off: "24% OFF",
+        url: "https://meli.la/1K37AJP"
       }
     ];
 
-    const CATEGORIAS = ["Todas", "Beleza", "Cabelos", "Casa", "Achadinhos"];
+    const CATEGORIAS = ["Todas", "Beleza", "Cabelos"];
     let categoriaAtiva = "Todas";
     let termoBusca = "";
 
     const filtrosEl = document.getElementById("filtros");
     const buscaEl = document.getElementById("busca");
     const destaqueEl = document.getElementById("destaque");
-    const gradeEl = document.getElementById("grade");
-    const contadorEl = document.getElementById("contador");
+    const listaEl = document.getElementById("lista");
     const toastEl = document.getElementById("toast");
 
-    function mostrarToast(msg) {
+    function toast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("visivel");
-      clearTimeout(mostrarToast._t);
-      mostrarToast._t = setTimeout(() => toastEl.classList.remove("visivel"), 2200);
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove("visivel"), 2000);
     }
 
-    function copiarLink(url) {
+    function copiar(url) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => mostrarToast("Link copiado."));
+        navigator.clipboard.writeText(url).then(() => toast("Link copiado."));
       } else {
-        mostrarToast(url);
+        toast(url);
       }
     }
 
     function renderFiltros() {
-      filtrosEl.innerHTML = "";
-      CATEGORIAS.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (cat === categoriaAtiva ? " ativo" : "");
-        btn.textContent = cat;
+      filtrosEl.innerHTML = CATEGORIAS.map(
+        (cat) => `<button type="button" class="chip ${cat === categoriaAtiva ? "ativo" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+
+      filtrosEl.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => {
-          categoriaAtiva = cat;
+          categoriaAtiva = btn.dataset.cat;
           renderFiltros();
-          renderOfertas();
+          render();
         });
-        filtrosEl.appendChild(btn);
       });
     }
 
-    function renderOfertas() {
+    function render() {
       const q = termoBusca.trim().toLowerCase();
-      const filtradas = OFERTAS.filter((item) => {
-        const bateCat = categoriaAtiva === "Todas" || item.categoria === categoriaAtiva;
-        const bateBusca =
+      const itens = OFERTAS.filter((o) => {
+        const okCat = categoriaAtiva === "Todas" || o.categoria === categoriaAtiva;
+        const okBusca =
           !q ||
-          item.nome.toLowerCase().includes(q) ||
-          item.descricao.toLowerCase().includes(q) ||
-          item.categoria.toLowerCase().includes(q);
-        return bateCat && bateBusca;
+          o.nome.toLowerCase().includes(q) ||
+          o.resumo.toLowerCase().includes(q) ||
+          o.tags.some((t) => t.toLowerCase().includes(q));
+        return okCat && okBusca;
       });
 
-      const principal = filtradas.find((i) => i.destaque) || filtradas[0];
-      const restantes = filtradas.filter((i) => i !== principal);
+      const principal = itens.find((i) => i.destaque) || itens[0];
+      const demais = itens.filter((i) => i !== principal);
 
       if (!principal) {
-        destaqueEl.innerHTML = '<div class="card-corpo"><p>Nenhuma oferta encontrada para esse filtro.</p></div>';
-        gradeEl.innerHTML = "";
-        contadorEl.textContent = "0 itens";
+        destaqueEl.innerHTML = '<div class="destaque-box"><p class="resumo">Nenhuma promoção encontrada.</p></div>';
+        listaEl.innerHTML = "";
         return;
       }
 
       destaqueEl.innerHTML = `
-        <div class="foto-box">
-          <img src="${principal.imagem}" alt="${principal.nome}" loading="lazy" />
-          ${principal.desconto ? `<span class="badge-off">${principal.desconto}</span>` : ""}
-        </div>
-        <div class="card-corpo">
-          <div class="meta-tag">${principal.selo || principal.categoria}</div>
-          <h3 class="titulo-produto">${principal.nome}</h3>
-          <p class="descricao">${principal.descricao}</p>
-          <div class="precos">
-            ${principal.precoOriginal ? `<span class="preco-antigo">De ${principal.precoOriginal}</span>` : ""}
-            <span class="preco-atual">Por ${principal.precoPromocional}</span>
+        <article class="destaque-box">
+          <div class="topo-ficha">
+            <span class="categoria-pill">${principal.selo}</span>
+            <span class="desconto-pill">${principal.off}</span>
+          </div>
+          <h2>${principal.nome}</h2>
+          <p class="resumo">${principal.resumo}</p>
+          <div class="tags">${principal.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="linha-preco">
+            <span class="preco-de">De ${principal.de}</span>
+            <span class="preco-por">Por ${principal.por}</span>
           </div>
           <div class="acoes">
-            <a class="btn-primario" href="${principal.url}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
-            <button type="button" class="btn-secundario" onclick="copiarLink('${principal.url}')">Copiar link</button>
+            <a class="btn-acao" href="${principal.url}" target="_blank" rel="noopener noreferrer">Abrir oferta</a>
+            <button type="button" class="btn-copiar" onclick="copiar('${principal.url}')">Copiar link</button>
           </div>
-        </div>
+        </article>
       `;
 
-      gradeEl.innerHTML = restantes
+      listaEl.innerHTML = demais
         .map(
-          (item) => `
-          <article class="card">
-            <div class="foto-box">
-              <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
-              ${item.desconto ? `<span class="badge-off">${item.desconto}</span>` : ""}
-            </div>
-            <div class="card-corpo">
-              <div class="meta-tag">${item.selo || item.categoria}</div>
-              <h3>${item.nome}</h3>
-              <p>${item.descricao}</p>
-              <div class="card-precos">
-                ${item.precoOriginal ? `<div class="preco-antigo">De ${item.precoOriginal}</div>` : ""}
-                <div class="preco-atual">Por ${item.precoPromocional}</div>
+          (o) => `
+          <article class="ficha">
+            <div>
+              <div class="topo-ficha">
+                <span class="categoria-pill">${o.selo}</span>
+                <span class="desconto-pill">${o.off}</span>
               </div>
+              <h3>${o.nome}</h3>
+              <p class="resumo">${o.resumo}</p>
+              <div class="tags">${o.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+            </div>
+            <div class="ficha-lado">
+              <span class="preco-de">De ${o.de}</span>
+              <span class="preco-por">${o.por}</span>
               <div class="acoes">
-                <a class="btn-primario" href="${item.url}" target="_blank" rel="noopener noreferrer">Ver oferta</a>
-                <button type="button" class="btn-secundario" onclick="copiarLink('${item.url}')">Copiar link</button>
+                <a class="btn-acao" href="${o.url}" target="_blank" rel="noopener noreferrer">Abrir oferta</a>
+                <button type="button" class="btn-copiar" onclick="copiar('${o.url}')">Copiar</button>
               </div>
             </div>
           </article>
         `
         )
         .join("");
-
-      contadorEl.textContent = `${filtradas.length} ${filtradas.length === 1 ? "item" : "itens"}`;
     }
 
     buscaEl.addEventListener("input", (e) => {
       termoBusca = e.target.value;
-      renderOfertas();
+      render();
     });
 
     renderFiltros();
-    renderOfertas();
+    render();
   </script>
 </body>
 </html>
